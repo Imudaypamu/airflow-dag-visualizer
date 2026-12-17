@@ -1,0 +1,42 @@
+{
+  "name": "airflow-dag-visualizer",
+  "displayName": "Airflow DAG Visualizer",
+  "description": "See Apache Airflow DAGs as interactive graphs without running Airflow. Parses classic operators, TaskFlow, TaskGroups, chain() and >> dependencies, finds the critical path, and lints DAGs against best practices (sensors, start_date, retries, parse-time work).",
+  "version": "1.0.0",
+  "publisher": "imudaypamu",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#017cee", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/Imudaypamu/airflow-dag-visualizer.git" },
+  "bugs": { "url": "https://github.com/Imudaypamu/airflow-dag-visualizer/issues" },
+  "homepage": "https://github.com/Imudaypamu/airflow-dag-visualizer#readme",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Visualization", "Linters", "Data Science"],
+  "keywords": ["airflow", "apache airflow", "dag", "mwaa", "taskflow", "orchestration", "data pipeline", "etl", "lint"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:python"],
+  "contributes": {
+    "commands": [
+      { "command": "airflowDag.visualize", "title": "Visualize DAG", "category": "Airflow", "icon": "$(type-hierarchy)" },
+      { "command": "airflowDag.workspace", "title": "Show All DAGs in Workspace", "category": "Airflow" },
+      { "command": "airflowDag.openSample", "title": "Open Sample DAG", "category": "Airflow" }
+    ],
+    "menus": {
+      "editor/title": [{ "command": "airflowDag.visualize", "when": "resourceLangId == python", "group": "navigation@9" }],
+      "explorer/context": [{ "command": "airflowDag.visualize", "when": "resourceLangId == python", "group": "z_airflow@1" }]
+    },
+    "keybindings": [{ "command": "airflowDag.visualize", "key": "ctrl+alt+d", "mac": "cmd+alt+d", "when": "editorLangId == python" }],
+    "configuration": {
+      "title": "Airflow DAG Visualizer",
+      "properties": {
+        "airflowDag.codeLens": { "type": "boolean", "default": true, "description": "Show a \"Visualize DAG\" CodeLens above DAG definitions." },
+        "airflowDag.diagnostics": { "type": "boolean", "default": true, "description": "Report DAG lint findings in the Problems panel." },
+        "airflowDag.minSeverity": { "type": "string", "default": "warning", "enum": ["critical", "serious", "warning", "info"], "description": "Lowest severity reported as a diagnostic." },
+        "airflowDag.liveUpdate": { "type": "boolean", "default": true, "description": "Refresh the graph while you edit the DAG file." },
+        "airflowDag.dagsGlob": { "type": "string", "default": "**/*.py", "description": "Glob for the workspace DAG scan (e.g. dags/**/*.py)." },
+        "airflowDag.maxFiles": { "type": "number", "default": 3000, "description": "Maximum Python files scanned." }
+      }
+    }
+  },
+  "scripts": { "test": "node test/run.js", "package": "npx @vscode/vsce package" }
+}
