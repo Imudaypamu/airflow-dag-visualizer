@@ -1,5 +1,7 @@
 # 🌬 Airflow DAG Visualizer
 
+© 2026 Imudaypamu · Source: [github.com/Imudaypamu/airflow-dag-visualizer](https://github.com/Imudaypamu/airflow-dag-visualizer)
+
 ![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.85-007ACC?logo=visualstudiocode) ![License](https://img.shields.io/badge/license-MIT-green) ![Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen) ![Airflow](https://img.shields.io/badge/Apache%20Airflow-2.x-017CEE?logo=apacheairflow&logoColor=white)
 
 **See your Airflow DAG while you write it, with no Airflow install, no scheduler and no `airflow dags test`.** The extension statically parses DAG files and draws an interactive task graph. It highlights the critical path, shows parallelism, and reviews the DAG for common production mistakes. Works for Amazon MWAA, Astronomer, Cloud Composer and self-hosted Airflow.
@@ -109,5 +111,5 @@ Workflow: `feature/*` → `develop` → `release` → `main` (tagged `vX.Y.Z`).
 
 ## License
 
-[MIT](LICENSE) © Imudaypamu
+[MIT](LICENSE) · © 2026 Imudaypamu · Source: [github.com/Imudaypamu/airflow-dag-visualizer](https://github.com/Imudaypamu/airflow-dag-visualizer)
 <!-- common:end -->
